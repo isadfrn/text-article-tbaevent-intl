@@ -4,7 +4,7 @@
 \usepackage{graphicx,url}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[brazil]{babel}
+\usepackage[english]{babel}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{float}
@@ -20,7 +20,7 @@
 \newif\ifanonymous
 \anonymoustrue   % <-- troque por \anonymousfalse ao submeter com autoria
 
-\title{Mulheres em Cibersegurança: Uma Revisão Sistemática sobre Programas de Capacitação e Estratégias de Retenção}
+\title{Women in Cybersecurity: A Systematic Literature Review on Training Programs and Retention Strategies}
 
 \ifanonymous
   \renewcommand{\inst}[1]{}  % suprime o superscript de instituição (ex.: ¹)
@@ -28,8 +28,8 @@
   \address{}
 \else
   \author{Isabella de Freitas Nunes\inst{1}, Michelle Silva Wangham\inst{1}}
-  \address{Programa de Pós-Graduação em Computação Aplicada\\
-    Universidade do Vale do Itajaí (UNIVALI) -- Itajaí -- SC -- Brasil
+  \address{Graduate Program in Applied Computing\\
+    University of Vale do Itajaí (UNIVALI) -- Itajaí -- SC -- Brazil
     \email{isabella.nunes@edu.univali.br, wangham@univali.br}}
 \fi
 
@@ -41,62 +41,58 @@
   The global shortage of cybersecurity professionals highlights the urgency of broadening workforce participation, particularly among women, who represent only 20--25\% of the global cybersecurity workforce. This paper presents a Systematic Literature Review (SLR) conducted to map the state of the art on cybersecurity training programs with a gender-inclusive perspective. Following the PRISMA protocol and PICO framework, five databases were consulted (IEEE Xplore, Scopus, Google Scholar, ACM Digital Library, and SBC Open Lib), covering publications from 2020 to 2025. From an initial set of 664 records, 12 articles were selected through a multi-stage screening process. Results reveal a central dichotomy: highly effective gender-inclusive pedagogical interventions that operate at small scale, versus large-scale platforms that lack specific gender design. Key themes include narrative gamification, cognitive scaffolding, collaborative learning, and mentoring as drivers of female retention in cybersecurity programs.
 \end{abstract}
 
-\begin{resumo}
-  A escassez global de profissionais de cibersegurança evidencia a urgência de ampliar a participação, especialmente de mulheres, que representam apenas 20--25\% da força de trabalho do setor. Este artigo apresenta uma Revisão Sistemática da Literatura (RSL) conduzida para mapear o estado da arte sobre programas de capacitação em cibersegurança com perspectiva de inclusão de gênero. Seguindo o protocolo PRISMA e o \textit{framework} PICO \cite{Schardt2007}, foram consultadas cinco bases de dados (IEEE Xplore, Scopus, Google Scholar, ACM Digital Library e SBC Open Lib), abrangendo publicações de 2020 a 2025. De um conjunto inicial de 664 registros, 12 artigos foram selecionados por meio de um processo multietapas. Os resultados revelam uma dicotomia central: intervenções pedagógicas inclusivas de alta eficácia, porém de pequena escala, e plataformas de larga escala carentes de \textit{design} específico de gênero. Os temas centrais identificados incluem gamificação narrativa, andaimes cognitivos, aprendizagem colaborativa e mentoria como fatores de retenção feminina.
-\end{resumo}
-
 
 % ============================================================
-\section{Introdução}
+\section{Introduction}
 % ============================================================
 
-A cibersegurança consolidou-se como setor estratégico global, porém enfrenta um déficit persistente de profissionais qualificados. A força de trabalho global em 2024 somou 5,47 milhões de profissionais, crescendo apenas 0,1\% em relação a 2023 \cite{ISC2_2024}. Neste cenário, a sub-representação feminina configura tanto um desperdício de talentos quanto uma barreira à resiliência cibernética: mulheres representam entre 20\% e 25\% dos profissionais do setor e apenas 17\% dos cargos de liderança executiva \cite{ISC2_2025, Fortinet2025}.
+Cybersecurity has established itself as a strategic global sector, yet it faces a persistent shortage of qualified professionals. The global workforce in 2024 reached 5.47 million professionals, growing only 0.1\% compared to 2023 \cite{ISC2_2024}. In this scenario, the underrepresentation of women constitutes both a waste of talent and a barrier to cyber resilience: women make up between 20\% and 25\% of the sector's professionals and only 17\% of executive leadership positions \cite{ISC2_2025, Fortinet2025}.
 
-Este fenômeno é descrito na literatura como Vazamento de Talentos (\textit{leaky pipeline}), refletindo que as taxas de evasão femininas superam as masculinas à medida que o nível técnico e a competitividade aumentam \cite{Pitman2022}. As barreiras não são apenas técnicas, mas estruturais, culturais e pedagógicas: incluem estereótipos de gênero, ausência de modelos de referência (\textit{role models}) e mecanismos de gamificação competitiva que podem inadvertidamente elevar a ansiedade de \textit{performance} de grupos sub-representados \cite{SelmanHousein2025, Hogan2025, Horcher2021} bem como exacerbar a insegurança e a baixa sensação de autoeficácia \cite{Kanij2025}.
+This phenomenon is described in the literature as the leaky pipeline, reflecting that female attrition rates exceed male ones as the technical level and competitiveness increase \cite{Pitman2022}. The barriers are not only technical, but structural, cultural, and pedagogical: they include gender stereotypes, the absence of role models, and competitive gamification mechanisms that may inadvertently increase the performance anxiety of underrepresented groups \cite{SelmanHousein2025, Hogan2025, Horcher2021}, as well as exacerbate insecurity and a low sense of self-efficacy \cite{Kanij2025}.
 
-No contexto das trajetórias femininas, a autoeficácia é definida na literatura como a crença das mulheres em sua própria capacidade de organizar e executar ações necessárias para alcançar determinados resultados, configurando-se como um importante preditor do engajamento, da persistência e do sucesso em carreiras tecnológicas \cite{Pacheco2024}. No contexto específico da cibersegurança, mulheres frequentemente relatam níveis inferiores de autoeficácia em comparação aos seus pares masculinos, o que pode resultar em uma postura de maior aversão ao risco e limitar a progressão na carreira, independentemente da competência real adquirida \cite{SelmanHousein2025}.
+In the context of women's trajectories, self-efficacy is defined in the literature as women's belief in their own ability to organize and carry out the actions needed to achieve given outcomes, constituting an important predictor of engagement, persistence, and success in technology careers \cite{Pacheco2024}. In the specific context of cybersecurity, women frequently report lower levels of self-efficacy compared to their male peers, which may result in a more risk-averse stance and limit career progression, regardless of the actual competence acquired \cite{SelmanHousein2025}.
 
-No Brasil, o Programa \textit{Hackers} do Bem, iniciativa financiada pelo Ministério da Ciência, Tecnologia e Inovações (MCTI) e executada pela Rede Nacional de Ensino e Pesquisa (RNP), registrou 22,45\% de inscritas mulheres em um total de 150.832 inscritos. Esse percentual cai para aproximadamente 13\% nas fases especializadas do programa \cite{HackersDoBemManual}, evidenciando a materialização local do fenômeno global.
+In Brazil, the \textit{Hackers} do Bem Program, an initiative funded by the Ministry of Science, Technology, and Innovation (MCTI) and carried out by the National Education and Research Network (RNP), recorded 22.45\% of female applicants out of a total of 150,832 applicants. This percentage drops to approximately 13\% in the program's specialized phases \cite{HackersDoBemManual}, evidencing the local materialization of the global phenomenon.
 
-Neste contexto, o presente artigo apresenta os resultados de uma Revisão Sistemática da Literatura (RSL) para mapear o estado da arte sobre iniciativas, programas e abordagens pedagógicas voltadas à inclusão e retenção de mulheres em programas de capacitação em cibersegurança. A revisão foi conduzida em cinco bases de dados (IEEE Xplore, Scopus, Google Scholar, ACM Digital Library e SBC Open Lib). As questões de pesquisa que orientam o mapeamento são:
+In this context, this paper presents the results of a Systematic Literature Review (SLR) to map the state of the art on initiatives, programs, and pedagogical approaches aimed at the inclusion and retention of women in cybersecurity training programs. The review was conducted across five databases (IEEE Xplore, Scopus, Google Scholar, ACM Digital Library, and SBC Open Lib). The research questions guiding the mapping are:
 
 \begin{itemize}
-  \item \textbf{QP1:} Quais fatores socioculturais e estruturais são determinantes para a permanência feminina em programas de capacitação em cibersegurança?
-  \item \textbf{QP2:} Quais abordagens pedagógicas impactam a permanência do público feminino?
-  \item \textbf{QP3:} Em que medida mecanismos colaborativos e de mentoria influenciam a autoeficácia e a permanência das estudantes?
+  \item \textbf{RQ1:} Which sociocultural and structural factors are decisive for women's retention in cybersecurity training programs?
+  \item \textbf{RQ2:} Which pedagogical approaches impact the retention of female participants?
+  \item \textbf{RQ3:} To what extent do collaborative and mentoring mechanisms influence students' self-efficacy and retention?
 \end{itemize}
 
-O restante do artigo está organizado da seguinte forma: a Seção~\ref{sec:metodo} descreve a metodologia da RSL; a Seção~\ref{sec:resultados} apresenta os trabalhos selecionados; a Seção~\ref{sec:analise} realiza a análise multidimensional e discute lacunas; e a Seção~\ref{sec:conclusao} traz as considerações finais.
+The remainder of the paper is organized as follows: Section~\ref{sec:metodo} describes the SLR methodology; Section~\ref{sec:resultados} presents the selected works; Section~\ref{sec:analise} performs the multidimensional analysis and discusses gaps; and Section~\ref{sec:conclusao} presents the final considerations.
 
 
 % ============================================================
-\section{Metodologia} \label{sec:metodo}
+\section{Methodology} \label{sec:metodo}
 % ============================================================
 
-A RSL foi conduzida seguindo as diretrizes do protocolo PRISMA (\textit{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}), garantindo transparência, qualidade e replicabilidade. O protocolo de busca foi estruturado com base no \textit{framework} PICO (\textit{Population, Intervention, Comparison, Outcome}) \cite{Schardt2007}, conforme a Tabela~\ref{tab:pico}.
+The SLR was conducted following the guidelines of the PRISMA protocol (\textit{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}), ensuring transparency, quality, and replicability. The search protocol was structured based on the PICO framework (\textit{Population, Intervention, Comparison, Outcome}) \cite{Schardt2007}, as shown in Table~\ref{tab:pico}.
 
 \begin{table}[H]
 \centering
-\caption{Estratégia PICO utilizada na revisão sistemática}
+\caption{PICO strategy used in the systematic review}
 \label{tab:pico}
 \begin{tabular}{|l|p{9.5cm}|}
     \hline
-    \textbf{Elemento} & \textbf{Definição na Pesquisa} \\
+    \textbf{Element} & \textbf{Definition in the Research} \\
     \hline
-    \textbf{População} & Meninas, mulheres, estudantes e profissionais em cibersegurança. \\
+    \textbf{Population} & Girls, women, students, and professionals in cybersecurity. \\
     \hline
-    \textbf{Intervenção} & Projetos, programas, ações de inclusão, capacitação, mentoria, oficinas, eventos e \textit{hackathons} (maratonas de programação). \\
+    \textbf{Intervention} & Projects, programs, inclusion actions, training, mentoring, workshops, events, and \textit{hackathons}. \\
     \hline
-    \textbf{Comparação} & Projetos em cibersegurança (gerais/com recorte de gênero). \\
+    \textbf{Comparison} & Cybersecurity projects (general / with a gender focus). \\
     \hline
-    \textbf{Resultado} & Aumento de ações voltadas às mulheres na área de cibersegurança. \\
+    \textbf{Outcome} & Increase in actions aimed at women in the cybersecurity field. \\
     \hline
 \end{tabular}
 \end{table}
 
-\subsection{Bases de Dados e \textit{String} de Busca}\label{subsec:bases}
+\subsection{Databases and Search \textit{String}}\label{subsec:bases}
 
-Foram consultadas cinco bases de dados: IEEE Xplore, Scopus, Google Scholar, ACM Digital Library e SBC Open Lib. O período de cobertura foi de 2020 a 2025, limitando-se a artigos completos publicados em periódicos ou eventos. A \textit{string} de busca aplicada nas bases foi:
+Five databases were consulted: IEEE Xplore, Scopus, Google Scholar, ACM Digital Library, and SBC Open Lib. The coverage period was from 2020 to 2025, limited to full papers published in journals or conferences. The search string applied to the databases was:
 
 \begin{quote}
 \small\textit{(\textquotedbl women\textquotedbl{} OR \textquotedbl girls\textquotedbl{}
@@ -110,79 +106,79 @@ security\textquotedbl{}) AND (\textquotedbl inclusion\textquotedbl{} OR
 \textquotedbl workshop\textquotedbl{} OR \textquotedbl bootcamp\textquotedbl{})}
 \end{quote}
 
-Cabe destacar que a busca no Google Scholar foi limitada a 50 resultados, em razão de restrições técnicas da plataforma: ao contrário das demais bases consultadas, o Google Scholar não oferece suporte nativo a operadores booleanos estruturados (OR, AND) de forma equivalente às interfaces avançadas de busca, nem mecanismo de exportação em massa dos registros identificados. Essa limitação impede a recuperação sistemática de grandes volumes de resultados e compromete a rastreabilidade exigida pelo protocolo PRISMA. Optou-se, portanto, por restringir a coleta aos 50 primeiros resultados, priorizando a replicabilidade e a coerência metodológica. A inclusão do Google Scholar mesmo com esta restrição foi mantida para ampliar a cobertura de literatura cinzenta e trabalhos não indexados nas demais bases.
+It is worth noting that the Google Scholar search was limited to 50 results due to technical restrictions of the platform: unlike the other databases consulted, Google Scholar does not natively support structured boolean operators (OR, AND) in a manner equivalent to advanced search interfaces, nor does it provide a mechanism for bulk export of the identified records. This limitation prevents the systematic retrieval of large volumes of results and compromises the traceability required by the PRISMA protocol. It was therefore decided to restrict the collection to the first 50 results, prioritizing replicability and methodological consistency. The inclusion of Google Scholar even with this restriction was kept in order to broaden the coverage of grey literature and works not indexed in the other databases.
 
-\subsection{Critérios de Inclusão e Exclusão}\label{subsec:criterios}
+\subsection{Inclusion and Exclusion Criteria}\label{subsec:criterios}
 
-Para garantir a replicabilidade do processo de seleção, os critérios de inclusão (CI) e exclusão (CE) foram definidos \textit{a priori}, antes da execução das buscas, em conformidade com as diretrizes PRISMA \cite{Page2021}. Os critérios foram aplicados sequencialmente por fase: na Fase~1, com base no título; na Fase~2, com base no resumo; e na Fase~3, com base na leitura integral do artigo. A identificação de qualquer critério de exclusão dispensava a análise dos critérios subsequentes para o mesmo registro. A Tabela~\ref{tab:criterios} apresenta os critérios organizados por fase.
+To ensure the replicability of the selection process, the inclusion (IC) and exclusion (EC) criteria were defined \textit{a priori}, before running the searches, in accordance with the PRISMA guidelines \cite{Page2021}. The criteria were applied sequentially by phase: in Phase~1, based on the title; in Phase~2, based on the abstract; and in Phase~3, based on full-text reading. The identification of any exclusion criterion made the analysis of subsequent criteria unnecessary for the same record. Table~\ref{tab:criterios} presents the criteria organized by phase.
 
 \begin{table}[H]
 \centering
-\caption{Critérios de inclusão (CI) e exclusão (CE) por fase de triagem}
+\caption{Inclusion (IC) and exclusion (EC) criteria by screening phase}
 \label{tab:criterios}
 \small
 \begin{tabularx}{\textwidth}{c|l|X}
 \midrule
-\multicolumn{3}{l}{\textit{Fase~1: Triagem por título}} \\
+\multicolumn{3}{l}{\textit{Phase~1: Title screening}} \\
 \midrule
-CI-1 & Inclusão & Texto completo do artigo disponível para acesso. \\
-CI-2 & Inclusão & Título com aderência temática: treinamento/capa\-citação em cibersegurança \textbf{e/ou} inclusão/participação de mulheres. \\
-CE-1 & Exclusão & Trata de segurança física de mulheres (IoT, Internet das Coisas, GPS, aplicativos de proteção pessoal). \\
-CE-2 & Exclusão & Pesquisa técnica pura (malware, criptografia, detecção de intrusão) sem componente educacional ou de gênero. \\
-CE-3 & Exclusão & Classificação ou reconhecimento biométrico de gênero/idade por aprendizado de máquina. \\
-CE-4 & Exclusão & Aborda STEM (Ciência, Tecnologia, Engenharia e Matemática) genérico sem foco específico em cibersegurança. \\
-CE-5 & Exclusão & Conscientização de usuário final (\textit{cyber awareness}) sem foco em formação profissional ou acadêmica. \\
+IC-1 & Inclusion & Full text of the paper available for access. \\
+IC-2 & Inclusion & Title with thematic relevance: cybersecurity training \textbf{and/or} inclusion/participation of women. \\
+EC-1 & Exclusion & Addresses the physical safety of women (IoT, Internet of Things, GPS, personal protection apps). \\
+EC-2 & Exclusion & Purely technical research (malware, cryptography, intrusion detection) without an educational or gender component. \\
+EC-3 & Exclusion & Biometric classification or recognition of gender/age via machine learning. \\
+EC-4 & Exclusion & Addresses generic STEM (Science, Technology, Engineering, and Mathematics) without a specific focus on cybersecurity. \\
+EC-5 & Exclusion & End-user awareness (\textit{cyber awareness}) without a focus on professional or academic training. \\
 \midrule
-\multicolumn{3}{l}{\textit{Fase~2: Triagem por resumo}} \\
+\multicolumn{3}{l}{\textit{Phase~2: Abstract screening}} \\
 \midrule
-CI-3 & Inclusão & Resumo relata estratégia, programa ou intervenção concreta para ampliar ingresso e/ou permanência de mulheres em capacitação em cibersegurança. \\
-CE-6 & Exclusão & Analisa lacuna ou barreiras de gênero sem descrever intervenção ou programa. \\
-CE-7 & Exclusão & Descreve capacitação em cibersegurança sem qualquer recorte de gênero. \\
-CE-8 & Exclusão & Foco em educação ou inclusão em outro campo que não cibersegurança. \\
-CE-9 & Exclusão & Contribuição editorial, introdutória ou \textit{framework} conceitual sem dados de pesquisa. \\
+IC-3 & Inclusion & Abstract reports a concrete strategy, program, or intervention to broaden the entry and/or retention of women in cybersecurity training. \\
+EC-6 & Exclusion & Analyzes a gender gap or barriers without describing an intervention or program. \\
+EC-7 & Exclusion & Describes cybersecurity training without any gender focus. \\
+EC-8 & Exclusion & Focus on education or inclusion in a field other than cybersecurity. \\
+EC-9 & Exclusion & Editorial, introductory contribution, or conceptual framework without research data. \\
 \midrule
-\multicolumn{3}{l}{\textit{Fase~3: Elegibilidade (leitura integral)}} \\
+\multicolumn{3}{l}{\textit{Phase~3: Eligibility (full-text reading)}} \\
 \midrule
-CI-4 & Inclusão & Apresenta dados empíricos originais (quantitativos ou qualitativos) com avaliação de impacto sobre programa de capacitação com recorte de gênero. \\
-CE-10 & Exclusão & Estudo secundário (RSL, \textit{scoping review}, revisão de escopo, revisão narrativa). \\
-CE-11 & Exclusão & Proposta teórica, \textit{framework} ou recomendações sem validação empírica. \\
-CE-12 & Exclusão & Descreve ação ou adaptação, mas não avalia impacto com dados. \\
+IC-4 & Inclusion & Presents original empirical data (quantitative or qualitative) with an impact assessment of a training program with a gender focus. \\
+EC-10 & Exclusion & Secondary study (SLR, \textit{scoping review}, narrative review). \\
+EC-11 & Exclusion & Theoretical proposal, framework, or recommendations without empirical validation. \\
+EC-12 & Exclusion & Describes an action or adaptation but does not assess impact with data. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Processo de Seleção}
+\subsection{Selection Process}
 
-Os metadados dos artigos identificados foram exportados para a ferramenta Rayyan\footnote{\url{https://www.rayyan.ai/}}, utilizada para gerenciar as etapas de triagem, registrar as decisões de inclusão e exclusão por revisor e eliminar duplicatas. Nas cinco bases, foram identificados 664 registros; após a remoção de 16 duplicatas, 648 artigos foram submetidos à Fase~1.
+The metadata of the identified papers were exported to the Rayyan tool\footnote{\url{https://www.rayyan.ai/}}, used to manage the screening stages, record inclusion and exclusion decisions per reviewer, and remove duplicates. Across the five databases, 664 records were identified; after removing 16 duplicates, 648 papers were submitted to Phase~1.
 
-O processo de seleção ocorreu em três fases, conforme os critérios formalizados na Tabela~\ref{tab:criterios}:
+The selection process took place in three phases, according to the criteria formalized in Table~\ref{tab:criterios}:
 
 \begin{enumerate}
-  \item \textbf{Fase~1: Triagem por título (CI-1, CI-2, CE-1 a CE-5)}: dos 648 registros das cinco bases, 531 foram excluídos por não atenderem aos critérios de inclusão temática ou por se enquadrarem em categorias de exclusão explícitas (p.~ex., segurança física de mulheres via IoT, pesquisa técnica pura em cibersegurança, ou STEM genérico sem foco em cibersegurança), resultando em 117 artigos selecionados;
+  \item \textbf{Phase~1: Title screening (IC-1, IC-2, EC-1 to EC-5)}: of the 648 records from the five databases, 531 were excluded for not meeting the thematic inclusion criteria or for falling into explicit exclusion categories (e.g., physical safety of women via IoT, purely technical cybersecurity research, or generic STEM without a focus on cybersecurity), resulting in 117 selected papers;
 
-  \item \textbf{Fase~2: Triagem por resumo (CI-3, CE-6 a CE-9)}: aplicada aos 117 registros, 82 foram excluídos por não descreverem estratégia ou intervenção concreta de inclusão feminina em capacitação (p.~ex., artigos que apenas analisam barreiras sem propor ação, ou relatos de capacitação sem recorte de gênero), resultando em 35 artigos elegíveis;
+  \item \textbf{Phase~2: Abstract screening (IC-3, EC-6 to EC-9)}: applied to the 117 records, 82 were excluded for not describing a concrete strategy or intervention for female inclusion in training (e.g., papers that only analyze barriers without proposing an action, or reports of training without a gender focus), resulting in 35 eligible papers;
 
-  \item \textbf{Fase~3: Elegibilidade por leitura integral (CI-4, CE-10 a CE-12)}: os 35 artigos foram lidos na íntegra; 23 foram excluídos por constituírem estudos secundários, propostas teóricas sem validação empírica ou relatos de ação sem avaliação de impacto, resultando em \textbf{12 artigos incluídos na seleção final}.
+  \item \textbf{Phase~3: Eligibility through full-text reading (IC-4, EC-10 to EC-12)}: the 35 papers were read in full; 23 were excluded for being secondary studies, theoretical proposals without empirical validation, or reports of action without impact assessment, resulting in \textbf{12 papers included in the final selection}.
 \end{enumerate}
 
-O fluxo completo do processo de seleção, seguindo o modelo PRISMA \cite{Page2021}, é ilustrado na Figura~\ref{fig:prisma}.
+The complete flow of the selection process, following the PRISMA model \cite{Page2021}, is illustrated in Figure~\ref{fig:prisma}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{figs/prisma_flowchart_v2.png}
-\caption{Fluxograma PRISMA do processo de seleção}
+\caption{PRISMA flowchart of the selection process}
 \label{fig:prisma}
 \end{figure}
 
-A Tabela~\ref{tab:selecao} detalha a distribuição dos registros por base de dados ao longo do funil de seleção.
+Table~\ref{tab:selecao} details the distribution of records by database along the selection funnel.
 
 \begin{table}[H]
 \centering
-\caption{Processo de seleção dos artigos por base de dados}
+\caption{Paper selection process by database}
 \label{tab:selecao}
 \begin{tabular}{l|c|c|c|c}
 \toprule
-\textbf{Base de dados} & \textbf{Identificação} & \textbf{Fase~1} & \textbf{Fase~2} & \textbf{Seleção final} \\
+\textbf{Database} & \textbf{Identification} & \textbf{Phase~1} & \textbf{Phase~2} & \textbf{Final selection} \\
 \midrule
 Google Scholar$^{*}$ & 50  & 29 & 6  & 1 \\
 Scopus               & 54  & 23 & 5  & 1 \\
@@ -196,137 +192,137 @@ SBC Open Lib$^{**}$  & 3  &  3 &  3 & 3 \\
 \vspace{2pt}
 \end{table}
 
-A predominância de artigos da ACM Digital Library (50\% da seleção final) reflete a
-concentração de publicações sobre educação em computação (\textit{Computing Education})
-nessa comunidade científica, com destaque para conferências como SIGCSE TS, ITiCSE e Koli
-Calling, além de eventos de segurança como ARES.
+The predominance of papers from the ACM Digital Library (50\% of the final selection) reflects the
+concentration of publications on \textit{Computing Education}
+in this scientific community, notably at conferences such as SIGCSE TS, ITiCSE, and Koli
+Calling, in addition to security events such as ARES.
 
 
 % ============================================================
-\section{Trabalhos Selecionados} \label{sec:resultados}
+\section{Selected Works} \label{sec:resultados}
 % ============================================================
 
-Os 12 artigos selecionados abordam a inclusão de mulheres em cibersegurança sob
-perspectivas distintas, organizadas a seguir por temática.
+The 12 selected papers address the inclusion of women in cybersecurity from
+distinct perspectives, organized below by theme.
 
-\subsection{Reingresso e Recuperação da Confiança Técnica}
+\subsection{Re-entry and Recovery of Technical Confidence}
 
-\citeonline{Rahman2022} abordam mulheres em retorno à carreira após afastamento (\textit{career break}), com barreiras de defasagem técnica e baixa autoeficácia (QP1). \textit{Networking} e pares em situação análoga mostram-se tão vitais quanto o conteúdo técnico para retenção (QP3). Limitação: escala reduzida, \textit{workshops} em conferências.
+\citeonline{Rahman2022} address women returning to their careers after a career break, facing barriers of technical skill gaps and low self-efficacy (RQ1). Networking and peers in an analogous situation prove to be as vital as technical content for retention (RQ3). Limitation: small scale, workshops at conferences.
 
-\subsection{Aprendizagem Baseada em Problemas e Andaimes Cognitivos}
+\subsection{Problem-Based Learning and Cognitive Scaffolding}
 
-\citeonline{Casey2023} apresentam o \textit{Cyber Sleuth Science Lab} (CSSL), baseado em PBL e narrativa investigativa, contextualizando desafios em problemas reais como \textit{cyberbullying} (QP1). Decomposição de tarefas e modelos femininos como facilitadoras aumentaram a autoeficácia (QP2 e QP3). Limitação: mediação síncrona intensa.
+\citeonline{Casey2023} present the \textit{Cyber Sleuth Science Lab} (CSSL), based on PBL and an investigative narrative, contextualizing challenges in real problems such as cyberbullying (RQ1). Task decomposition and female role models as facilitators increased self-efficacy (RQ2 and RQ3). Limitation: intensive synchronous mediation.
 
-\citeonline{Thomas2024} avaliam currículo para comunidades sub-representadas: \textit{scaffolding} (andaimes cognitivos)\footnote{Suportes instrucionais temporários, retirados com o ganho de competência \cite{Wood1976}.} com suportes visuais e extensões de lição mantêm o engajamento (QP2); aulas longas desengajam, sendo necessário intercalar teoria e prática. Limitação: escala reduzida (N=24), \textit{summer camps} presenciais.
+\citeonline{Thomas2024} evaluate a curriculum for underrepresented communities: scaffolding\footnote{Temporary instructional supports, removed as competence is gained \cite{Wood1976}.} with visual aids and lesson extensions sustains engagement (RQ2); long classes cause disengagement, requiring theory and practice to be interleaved. Limitation: small scale (N=24), in-person summer camps.
 
-\citeonline{SBC_artigo1} relatam oficinas do Projeto \textit{Include Meninas UFF} sobre segurança da informação e \textit{chatbots} (\textit{SecBots}) em escolas públicas. Oficinas desplugadas com conceitos de confidencialidade, integridade e disponibilidade em \textit{design} de diálogo humano-\textit{chatbot} (QP1 e QP2); grupo e facilitadoras reforçam a colaboração (QP3). Três oficinas, 56 participantes (51 meninas). Limitação: escala e aplicação presencial.
+\citeonline{SBC_artigo1} report workshops from the \textit{Include Meninas UFF} project on information security and \textit{chatbots} (\textit{SecBots}) in public schools. Unplugged workshops covering the concepts of confidentiality, integrity, and availability in the design of human-\textit{chatbot} dialogue (RQ1 and RQ2); the group and facilitators reinforce collaboration (RQ3). Three workshops, 56 participants (51 girls). Limitation: scale and in-person delivery.
 
-\subsection{Gamificação Narrativa e Redução de Ansiedade}
+\subsection{Narrative Gamification and Anxiety Reduction}
 
-\citeonline{Costa2023} investigam o \textit{CyberTrials} para alunas do ensino médio: \textit{storytelling} com caso de \textit{ransomware} aumenta engajamento e autoeficácia (QP2); a ``camada de apresentação'' do conteúdo é tão importante quanto o técnico.
+\citeonline{Costa2023} investigate \textit{CyberTrials} for high-school female students: storytelling with a ransomware case increases engagement and self-efficacy (RQ2); the ``presentation layer'' of the content is as important as the technical one.
 
-\citeonline{Costa2025} validam o mesmo programa com RPG e pré/pós-testes (779 alunas). Narrativa ``detetives'' em vez de ``hackers'' reduziu estereótipo e aumentou intenção de carreira em STEM (QP1 e QP2); colaboração no RPG foi determinante para o engajamento (QP3).
+\citeonline{Costa2025} validate the same program with an RPG and pre/post-tests (779 female students). A ``detectives'' narrative instead of ``hackers'' reduced stereotypes and increased the intention to pursue a STEM career (RQ1 and RQ2); collaboration in the RPG was decisive for engagement (RQ3).
 
-\subsection{Mentoria, Empregabilidade e \textit{Soft Skills}}
+\subsection{Mentoring, Employability, and \textit{Soft Skills}}
 
-\citeonline{Musuva2025} documentam o \textit{Cyber Shujaa} (Quênia): capacitação prática, imersão em empresas e colocação no mercado; 41\% de participação feminina via recrutamento afirmativo (QP1). Mentoria fortalece identidade e mitiga síndrome do impostor (QP3). Limitação: baixa escalabilidade do modelo presencial.
+\citeonline{Musuva2025} document \textit{Cyber Shujaa} (Kenya): hands-on training, immersion in companies, and job placement; 41\% female participation through affirmative recruitment (RQ1). Mentoring strengthens identity and mitigates impostor syndrome (RQ3). Limitation: low scalability of the in-person model.
 
-\citeonline{Benson2025} investigam, pela Teoria Social Cognitiva de Carreira, \textit{soft skills} (resiliência, comunicação, liderança) como proteção ao isolamento feminino (QP1). Quatro pilares: confiança, mentoria, colaboração e políticas inclusivas; aprendizado colaborativo combate síndrome do impostor (QP3). Carece de proposta para EAD.
+\citeonline{Benson2025} investigate, through Social Cognitive Career Theory, \textit{soft skills} (resilience, communication, leadership) as protection against female isolation (RQ1). Four pillars: confidence, mentoring, collaboration, and inclusive policies; collaborative learning counters impostor syndrome (RQ3). Lacks a proposal for distance learning.
 
-\citeonline{SBC_artigo3} documentam o \textit{Ladies in Cyber} (Itaipu Parquetec): treinamentos, palestras, eventos, mentoria e parcerias para estágios e empregos; trilha inaugural com 32 vagas (QP1--QP3). Representatividade e ambientes acolhedores reduzem barreiras. Limitação: centro específico, escala local.
+\citeonline{SBC_artigo3} document \textit{Ladies in Cyber} (Itaipu Parquetec): training sessions, lectures, events, mentoring, and partnerships for internships and jobs; an inaugural track with 32 openings (RQ1--RQ3). Representativeness and welcoming environments reduce barriers. Limitation: a specific center, local scale.
 
-\citeonline{SBC_artigo2} mapeiam ações e iniciativas para inclusão de mulheres em cibersegurança no Brasil (Scopus, \textit{Web of Science}, Google Acadêmico, SBSeg, WIT), identificam carência no país (um artigo e cinco projetos) e propõem ações a partir de iniciativas internacionais (QP1). Estudo secundário; mantido por mapear iniciativas brasileiras e propor ações alinhadas às QPs.
+\citeonline{SBC_artigo2} map actions and initiatives for the inclusion of women in cybersecurity in Brazil (Scopus, \textit{Web of Science}, Google Scholar, SBSeg, WIT), identify a shortage in the country (one paper and five projects), and propose actions based on international initiatives (RQ1). A secondary study; kept for mapping Brazilian initiatives and proposing actions aligned with the RQs.
 
-\subsection{Escalabilidade e Plataformas Abertas}
+\subsection{Scalability and Open Platforms}
 
-\citeonline{Tshekiso2025} documentam a \textit{picoCTF-Africa}: plataformas abertas e \textit{hardware} agnóstico escalam o ensino em múltiplos países africanos (QP2); clubes locais e categoria para mulheres (QP1) mostram que competição aberta sozinha não garante equidade. Limitação: sem pedagogia de gênero além da categoria.
+\citeonline{Tshekiso2025} document \textit{picoCTF-Africa}: open platforms and hardware-agnostic design scale teaching across multiple African countries (RQ2); local clubs and a women's category (RQ1) show that open competition alone does not guarantee equity. Limitation: no gender pedagogy beyond the category.
 
-\citeonline{Hogan2025} investigam \textit{swift trust} em equipes distribuídas em CTF remotas: autoeficácia amplia-se quando o ambiente virtual simula um laboratório físico; plataformas massivas devem incorporar comunidades persistentes (QP3). Limitação: foco em times de sucesso, viés de sobrevivência.
+\citeonline{Hogan2025} investigate swift trust in distributed teams in remote CTFs: self-efficacy increases when the virtual environment simulates a physical laboratory; massive platforms should incorporate persistent communities (RQ3). Limitation: focus on successful teams, survivorship bias.
 
 
 % ============================================================
-\section{Análise e Discussão} \label{sec:analise}
+\section{Analysis and Discussion} \label{sec:analise}
 % ============================================================
 
-\subsection{Distribuição Temporal}
+\subsection{Temporal Distribution}
 
-A análise temporal revela concentração em 2023 (três artigos) e 2025 (sete), com um trabalho em 2022 e um em 2024, indicando tema emergente e de alta relevância.
+The temporal analysis reveals a concentration in 2023 (three papers) and 2025 (seven), with one work in 2022 and one in 2024, indicating an emerging and highly relevant topic.
 
-\subsection{Análise Multidimensional}
+\subsection{Multidimensional Analysis}
 
-Os trabalhos foram avaliados em cinco dimensões (QP1--QP3, Escalabilidade, Avaliação Empírica). A Tabela~\ref{tab:comparacao} sintetiza a comparação qualitativa.
+The works were evaluated across five dimensions (RQ1--RQ3, Scalability, Empirical Evaluation). Table~\ref{tab:comparacao} summarizes the qualitative comparison.
 
 \begin{table}[H]
 \centering
-\caption{Comparação dos trabalhos selecionados por dimensão de análise}
+\caption{Comparison of the selected works by analysis dimension}
 \label{tab:comparacao}
 \begin{tabular}{l|c|c|c|c|l}
 \toprule
-\textbf{Trabalho} & \textbf{Gênero} & \textbf{Ped.} & \textbf{Colab.} & \textbf{Escala} & \textbf{\textit{Gap} principal} \\
+\textbf{Work} & \textbf{Gender} & \textbf{Ped.} & \textbf{Collab.} & \textbf{Scale} & \textbf{Main \textit{gap}} \\
 \midrule
-Costa et al.    & Alta  & Alta  & Méd. & Méd. & Sem dados longitudinais de carreira \\
-Musuva et al.  & Méd.  & Méd.  & Alta & Méd. & Modelo presencial, difícil de escalar \\
-Tshekiso et al. & Bx. & Bx.  & Méd. & Alta & Sem pedagogia específica de gênero \\
-Benson et al.  & Alta  & Bx.   & Alta & Bx.  & Sem plataforma EAD aplicada \\
-Costa et al.    & Alta  & Alta  & Alta & Méd. & Foco em atração, não em retenção \\
-Casey et al.    & Alta  & Alta  & Alta & Bx.  & Dependência de mediação síncrona \\
-Thomas et al.  & Alta  & Alta  & Bx.  & Bx.  & Amostra pequena (N=24) \\
-Rahman et al.  & Alta  & Méd.  & Alta & Bx.  & Foco em reingresso, escala reduzida \\
-Hogan et al.    & Bx.   & Méd.  & Alta & Alta & Viés de sobrevivência, times mistos \\
-Salgado et al. & Alta  & Alta  & Alta & Bx.  & Oficina desplugada, escala reduzida \\
-Holanda et al. & Méd.  & Bx.   & Bx.  & Bx.  & Mapeamento, sem intervenção empírica \\
-Pereira et al. & Alta  & Méd.  & Alta & Méd. & Iniciativa local, 32 vagas na trilha \\
+Costa et al.    & High  & High  & Med. & Med. & No longitudinal career data \\
+Musuva et al.  & Med.  & Med.  & High & Med. & In-person model, hard to scale \\
+Tshekiso et al. & Low & Low  & Med. & High & No gender-specific pedagogy \\
+Benson et al.  & High  & Low   & High & Low  & No applied distance-learning platform \\
+Costa et al.    & High  & High  & High & Med. & Focus on attraction, not retention \\
+Casey et al.    & High  & High  & High & Low  & Dependence on synchronous mediation \\
+Thomas et al.  & High  & High  & Low  & Low  & Small sample (N=24) \\
+Rahman et al.  & High  & Med.  & High & Low  & Focus on re-entry, small scale \\
+Hogan et al.    & Low   & Med.  & High & High & Survivorship bias, mixed teams \\
+Salgado et al. & High  & High  & High & Low  & Unplugged workshop, small scale \\
+Holanda et al. & Med.  & Low   & Low  & Low  & Mapping, no empirical intervention \\
+Pereira et al. & High  & Med.  & High & Med. & Local initiative, 32 openings in the track \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Foco em Gênero e Barreiras (QP1)}
+\subsubsection{Gender Focus and Barriers (RQ1)}
 
-Oito dos 12 artigos têm alto foco em gênero. Barreiras: (i) \textbf{estruturais}, ausência de \textit{role models} e currículos com viés; (ii) \textbf{culturais}, estereótipos de domínio masculino; (iii) \textbf{pedagógicas}, gamificação competitiva que eleva ansiedade de \textit{performance}. Destacam-se \cite{Costa2025} e \cite{Benson2025} no combate a estereótipos e no fortalecimento da identidade profissional feminina.
+Eight of the 12 papers have a high gender focus. Barriers: (i) \textbf{structural}, absence of role models and biased curricula; (ii) \textbf{cultural}, stereotypes of male domination; (iii) \textbf{pedagogical}, competitive gamification that raises performance anxiety. \cite{Costa2025} and \cite{Benson2025} stand out in combating stereotypes and strengthening female professional identity.
 
-\subsubsection{Abordagens Pedagógicas (QP2)}
+\subsubsection{Pedagogical Approaches (RQ2)}
 
-Os trabalhos de maior foco pedagógico \cite{Costa2023, Costa2025, Casey2023, Thomas2024} convergem em: (i) contextualização narrativa em problemas sociais reais; (ii) andaimes cognitivos para reduzir carga cognitiva; (iii) colaboração em vez de competição individual. A eficácia inclusiva depende de transformar a cibersegurança de arena competitiva em espaço de investigação e impacto social.
+The works with the strongest pedagogical focus \cite{Costa2023, Costa2025, Casey2023, Thomas2024} converge on: (i) narrative contextualization in real social problems; (ii) cognitive scaffolding to reduce cognitive load; (iii) collaboration instead of individual competition. Inclusive effectiveness depends on transforming cybersecurity from a competitive arena into a space of investigation and social impact.
 
-\subsubsection{Colaboração e Autoeficácia (QP3)}
+\subsubsection{Collaboration and Self-Efficacy (RQ3)}
 
-Mecanismos eficazes: \textbf{comunidades de prática} \cite{Hogan2025, Tshekiso2025}, \textbf{mentoria formal} \cite{Musuva2025} e \textbf{\textit{soft skills}} \cite{Benson2025}. A autoeficácia pode ser fortalecida por intervenções que valorizem identidade profissional e colaboração.
+Effective mechanisms: \textbf{communities of practice} \cite{Hogan2025, Tshekiso2025}, \textbf{formal mentoring} \cite{Musuva2025}, and \textbf{\textit{soft skills}} \cite{Benson2025}. Self-efficacy can be strengthened by interventions that value professional identity and collaboration.
 
-\subsubsection{Escalabilidade e Avaliação Empírica}
+\subsubsection{Scalability and Empirical Evaluation}
 
-\cite{Tshekiso2025} e \cite{Hogan2025} operam em plataformas digitais escaláveis, mas sem adaptações de gênero; as intervenções pedagogicamente mais eficazes \cite{Casey2023, Thomas2024} são presenciais e pouco escaláveis. \cite{Costa2025} e \cite{Casey2023} destacam-se em rigor metodológico (grupos de controle, dados longitudinais).
+\cite{Tshekiso2025} and \cite{Hogan2025} operate on scalable digital platforms, but without gender adaptations; the pedagogically most effective interventions \cite{Casey2023, Thomas2024} are in-person and hardly scalable. \cite{Costa2025} and \cite{Casey2023} stand out for methodological rigor (control groups, longitudinal data).
 
-\subsection{Lacunas Identificadas}
+\subsection{Identified Gaps}
 
-A análise revela uma dicotomia: intervenções inclusivas de pequena escala vs. modelos escaláveis sem recorte de gênero. A \textbf{lacuna principal} é a ausência de um modelo que operacionalize mentoria e \textit{soft skills} em ambientes assíncronos de alcance nacional, embora \cite{Musuva2025} e \cite{Benson2025} evidenciem a eficácia dessas práticas em escala reduzida.
+The analysis reveals a dichotomy: small-scale inclusive interventions vs. scalable models without a gender focus. The \textbf{main gap} is the absence of a model that operationalizes mentoring and \textit{soft skills} in asynchronous environments of national reach, even though \cite{Musuva2025} and \cite{Benson2025} demonstrate the effectiveness of these practices at a small scale.
 
 
 % ============================================================
-\section{Considerações Finais} \label{sec:conclusao}
+\section{Final Considerations} \label{sec:conclusao}
 % ============================================================
 
-Este artigo apresentou os resultados de uma RSL sobre programas de capacitação de
-mulheres em cibersegurança, conduzida em cinco bases de dados. A partir de 664 registros identificados, 12 artigos foram selecionados, representando o estado da arte sobre o tema.
+This paper presented the results of an SLR on cybersecurity training programs for
+women, conducted across five databases. From 664 identified records, 12 papers were selected, representing the state of the art on the topic.
 
-Os principais achados indicam que: (1) as barreiras à participação feminina são
-multidimensionais, combinando fatores estruturais, culturais e pedagógicos; (2) a
-\textbf{gamificação narrativa} e o \textbf{\textit{scaffolding} cognitivo} são as
-abordagens pedagógicas mais eficazes para o público feminino iniciante; (3)
-\textbf{mentoria formal} e \textbf{comunidades de prática} são mecanismos indispensáveis
-de retenção; e (4) existe uma lacuna crítica entre intervenções inclusivas de pequena
-escala e programas massivos, que precisa ser preenchida por modelos que integrem ambas
-as dimensões simultaneamente.
+The main findings indicate that: (1) the barriers to female participation are
+multidimensional, combining structural, cultural, and pedagogical factors; (2)
+\textbf{narrative gamification} and \textbf{cognitive \textit{scaffolding}} are the
+most effective pedagogical approaches for beginner female participants; (3)
+\textbf{formal mentoring} and \textbf{communities of practice} are indispensable
+retention mechanisms; and (4) there is a critical gap between small-scale inclusive
+interventions and massive programs, which needs to be filled by models that
+integrate both dimensions simultaneously.
 
-A revisão evidencia a necessidade de pesquisas situadas no contexto brasileiro. Os resultados desta RSL fundamentam a construção de um \textit{Framework} de Diretrizes para Inclusão e Retenção de Mulheres em Programas de Capacitação em Cibersegurança, cujo desenvolvimento constitui o objetivo central da dissertação de mestrado da qual este artigo é derivado.
+The review highlights the need for research situated in the Brazilian context. The results of this SLR provide the foundation for building a Framework of Guidelines for the Inclusion and Retention of Women in Cybersecurity Training Programs, whose development constitutes the central objective of the master's dissertation from which this paper is derived.
 
-Como trabalho futuro, pretende-se: (i) validar o \textit{framework} proposto junto a um
-painel de especialistas em cibersegurança, educação e diversidade; e (ii) avaliar a
-percepção de utilidade com alunas do Programa \textit{Hackers} do Bem, ativas e evadidas,
-por meio de \textit{survey} fundamentado no Modelo ARCS (Atenção, Relevância, Confiança e Satisfação) de motivação instrucional \cite{Keller1987}.
+As future work, we intend to: (i) validate the proposed framework with a
+panel of experts in cybersecurity, education, and diversity; and (ii) assess the
+perceived usefulness with female students of the \textit{Hackers} do Bem Program, both active and dropped-out,
+through a survey grounded in the ARCS Model (Attention, Relevance, Confidence, and Satisfaction) of instructional motivation \cite{Keller1987}.
 
-\subsection*{Uso de Inteligência Artificial}
+\subsection*{Use of Artificial Intelligence}
 
-Foi utilizada inteligência artificial generativa (ChatGPT) para revisão gramatical e clareza do texto.
+Generative artificial intelligence (ChatGPT) was used for grammatical review and clarity of the text.
 
 \bibliographystyle{styles/abntex2-alf}
 \bibliography{bibliography/references}
